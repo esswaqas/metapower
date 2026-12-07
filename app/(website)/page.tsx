@@ -2,7 +2,7 @@
 // Requires: components/Art.tsx and components/Header.tsx (Header goes in app/layout.tsx)
 
 import Link from "next/link";
-import Art, { ArtType } from "./Components/Art"; // use "../components/Art" if you have no "@" alias
+import Art, { ArtType } from "../Components/Art"; // use "../components/Art" if you have no "@" alias
 
 type Category = { name: string; art: ArtType; href: string };
 type Product = { name: string; price: number; old: number; art: ArtType; href: string };

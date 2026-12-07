@@ -1,12 +1,8 @@
- 
 import type { Metadata } from "next";
-import BootstrapClient from "./BootstrapClient";
-import Header from "./Components/Header";
-import Footer from "./Components/Footer";
-
 import "bootstrap/dist/css/bootstrap.min.css";
 import "bootstrap-icons/font/bootstrap-icons.css";
 import "./globals.css";
+import BootstrapClient from "./BootstrapClient";
 
 export const metadata: Metadata = {
   title: "Meta Power | Solar & Electrical Store",
@@ -14,19 +10,17 @@ export const metadata: Metadata = {
     "Shop solar inverters, lithium batteries, electrical accessories and more.",
 };
 
+// Root layout: NO Header/Footer here, so the admin panel stays clean.
 export default function RootLayout({
   children,
 }: Readonly<{
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en">
-      <body>
-
+    <html lang="en" suppressHydrationWarning>
+      <body suppressHydrationWarning>
         <BootstrapClient />
-        <Header/>
         {children}
-            <Footer/>
       </body>
     </html>
   );
