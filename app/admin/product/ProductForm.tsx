@@ -20,7 +20,8 @@ type Props = {
   onCancel: () => void;
 };
 
-export default function ProductForm({ product, onSaved, onCancel }: Props) {
+export default function ProductForm({ product, onSaved, onCancel }: Props) 
+{
   const [form, setForm] = useState<Product>(
     product ?? {
       Name: "",
