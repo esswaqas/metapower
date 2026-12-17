@@ -1,4 +1,4 @@
-/* "body" in front makes these win over the <style> blocks inside Header and Footer */
+ /* "body" in front makes these win over the <style> blocks inside Header and Footer */
 :root { --navy:#10213f; --amber:#ffb400; --bg:#f6f7f9; --line:#e6e8ee; }
 body { background:var(--bg); color:var(--navy); }
 .row-cols-lg-8 > * { min-width:0; }
@@ -13,12 +13,21 @@ body .mp-search .form-control { background:var(--bg); border-color:var(--line); 
 body .mp-search .btn { background:var(--navy); border-color:var(--navy); border-radius:0 2rem 2rem 0; }
 body .mp-perks { background:#fff; border-top:1px solid var(--line); }
 
-/* Hero: put a wide installation photo at public/hero.jpg */
-.mp-hero { min-height:430px; display:flex; align-items:center; padding:clamp(1.5rem,5vw,4rem); border-radius:1.25rem; color:#fff;
-  background:linear-gradient(90deg,rgba(16,33,63,.95) 35%,rgba(16,33,63,.35)), url("/hero.jpg") center/cover, var(--navy); }
-.mp-hero > div { max-width:34rem; }
-.mp-hero h1 { font-size:clamp(2rem,4.5vw,3.4rem); font-weight:800; line-height:1.1; letter-spacing:-.02em; }
-.mp-hero p { font-size:1.1rem; margin:1rem 0 1.5rem; opacity:.85; }
+/* Slider */
+.mp-slider { position:relative; overflow:hidden; border-radius:1.25rem; color:#fff; }
+.mp-track { display:flex; transition:transform .7s ease; }
+.mp-slide { flex:0 0 100%; min-height:430px; display:flex; align-items:center; justify-content:space-between; gap:2rem; padding:3rem clamp(1.5rem,6vw,5rem); }
+.mp-copy { max-width:32rem; }
+.mp-copy h2 { font-size:clamp(1.8rem,4vw,3.1rem); font-weight:800; line-height:1.12; }
+.mp-copy p { font-size:1.1rem; opacity:.85; margin:1rem 0 1.5rem; }
+.mp-slide.on .mp-copy { animation:mp-in .8s ease both; }
+@keyframes mp-in { from { opacity:0; transform:translateY(18px); } }
+.mp-art { width:300px; height:300px; flex-shrink:0; padding:1.5rem; border-radius:50%; background:#fff; }
+.mp-arrow { position:absolute; top:50%; translate:0 -50%; width:40px; height:40px; border:0; border-radius:50%; background:#fff; color:var(--navy); font-size:1.5rem; line-height:1; }
+.mp-arrow.start { left:.6rem; } .mp-arrow.end { right:.6rem; }
+.mp-dots { position:absolute; bottom:1rem; left:0; right:0; display:flex; justify-content:center; gap:.4rem; }
+.mp-dots button { width:10px; height:10px; padding:0; border:0; border-radius:1rem; background:rgba(255,255,255,.5); transition:width .3s; }
+.mp-dots button.on { width:28px; background:var(--amber); }
 
 .mp-head { display:flex; justify-content:space-between; align-items:center; margin-bottom:1.25rem; }
 .mp-head h2 { font-size:1.5rem; font-weight:800; margin:0; }
@@ -43,3 +52,38 @@ body .mp-perks { background:#fff; border-top:1px solid var(--line); }
 .mp-float { position:fixed; right:1rem; bottom:1rem; z-index:1020; border-radius:2rem; box-shadow:0 6px 20px rgba(0,0,0,.25); }
 
 .mp-brands { display:flex; flex-wrap:wrap; justify-content:space-between; gap:1.25rem; padding:1.5rem 0 3rem; border-top:1px solid var(--line); font-weight:800; color:#667085; }
+
+/* Hover effects */
+.mp-card, .mp-cat span, .mp-photo > svg, .mp-photo img { transition:transform .25s, box-shadow .25s; }
+.mp-card:hover { transform:translateY(-6px); box-shadow:0 14px 30px rgba(16,33,63,.14); }
+.mp-card:hover .mp-photo > svg, .mp-card:hover .mp-photo img { transform:scale(1.08); }
+.mp-cat:hover span { transform:translateY(-5px); box-shadow:0 10px 20px rgba(16,33,63,.14); }
+@media (prefers-reduced-motion:reduce) { .mp-track, .mp-card, .mp-cat span { transition:none; } .mp-slide.on .mp-copy { animation:none; } }
+
+/* Product cards v2 */
+.mp-card { position:relative; overflow:hidden; padding:0; border:1px solid var(--line); border-radius:16px; background:#fff;
+  transition:transform .35s cubic-bezier(.2,.8,.2,1), box-shadow .35s, border-color .35s; }
+.mp-card::after { content:""; position:absolute; top:0; left:-120%; width:60%; height:100%; pointer-events:none;
+  background:linear-gradient(100deg,transparent,rgba(255,255,255,.55),transparent); transform:skewX(-20deg); }
+.mp-card:hover { transform:translateY(-8px); border-color:var(--amber); box-shadow:0 18px 38px rgba(16,33,63,.18); }
+.mp-card:hover::after { left:140%; transition:left .8s ease; }
+.mp-photo { margin:0; padding:14%; background:radial-gradient(circle at 50% 40%,#fff 0%,#eef2f9 100%); }
+.mp-card:hover .mp-photo > svg, .mp-card:hover .mp-photo img { transform:scale(1.12) rotate(-3deg); }
+.mp-off { top:12px; left:12px; z-index:2; background:#d92d20; color:#fff; border-radius:2rem; padding:.25rem .7rem; }
+.mp-body { display:flex; flex-direction:column; flex:1; padding:1rem; }
+.mp-body h3 { font-size:.95rem; font-weight:600; line-height:1.4; min-height:2.8em; }
+.mp-price { margin:.25rem 0 .9rem; }
+.mp-price strong { display:inline; font-size:1.15rem; color:var(--navy); }
+.mp-price del { margin-left:.4rem; }
+.mp-card .mp-wa { transition:transform .25s, background .25s; }
+.mp-card:hover .mp-wa { transform:scale(1.03); }
+@media (prefers-reduced-motion:reduce) { .mp-card, .mp-card::after { transition:none; } .mp-card:hover { transform:none; } }
+
+/* Header in the reference style: white, centred menu */
+body .mp-nav { background:#fff; border-bottom:1px solid var(--line); }
+body .mp-nav .container { justify-content:center; }
+body .mp-link { color:var(--navy); font-weight:600; font-size:.9rem; }
+body .mp-link:hover { background:#f1f4f9; color:var(--navy); }
+body .mp-catbtn { border-radius:6px; margin-right:.75rem; padding:.55rem 1.1rem; }
+body .mp-search .form-control { border-radius:6px 0 0 6px; }
+body .mp-search .btn { border-radius:0 6px 6px 0; }
