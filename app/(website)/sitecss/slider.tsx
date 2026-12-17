@@ -1,19 +1,16 @@
- "use client";
+"use client";
+import type { StaticImageData } from "next/image";
 
-import Link from "next/link";
-import { useEffect, useRef, useState } from "react";
-import Art, { ArtType } from '../../Components/Art'
- 
- import { waLink } from "../../../lib/whatsapp";
+import { useEffect, useState } from "react";
+import { waLink } from "../../../lib/whatsapp";
+import sliderimg1 from '../../images/sliderimg1.jpg';
+import sliderimg2 from '../../images/sliderimg2.webp';
+import sliderimg3 from '../../images/sliderimg3.png';
 
- 
- 
-
-// Optional photos: public/slide1.jpg, slide2.jpg, slide3.jpg (house with solar panels, etc.)
-const slides: { a: string; b: string; text: string; href: string }[] = [
-  { a: "POWER YOUR HOME.", b: "POWER YOUR FUTURE.", text: "Reliable solar and electrical solutions at great prices", href: "/collections/solar-inverters" },
-  { a: "NEVER LOSE POWER.", b: "LITHIUM BACKUP.", text: "LiFePO4 batteries that outlast load shedding", href: "/collections/lithium-batteries" },
-  { a: "GO SOLAR.", b: "SAVE EVERY MONTH.", text: "Mono solar panels at the best prices in Pakistan", href: "/collections/solar-panels" },
+const slides: { a: string; b: string; text: string; image: StaticImageData }[] = [
+  { a: "POWER YOUR HOME.", b: "POWER YOUR FUTURE.", text: "Reliable solar and electrical solutions at great prices", image: sliderimg1 },
+  { a: "NEVER LOSE POWER.", b: "LITHIUM BACKUP.", text: "LiFePO4 batteries that outlast load shedding", image: sliderimg2 },
+  { a: "GO SOLAR.", b: "SAVE EVERY MONTH.", text: "Mono solar panels at the best prices in Pakistan", image: sliderimg3 },
 ];
 
 export default function Slider() {
@@ -36,15 +33,14 @@ export default function Slider() {
         .hl p { font-size:1.05rem; margin:1rem 0 1.4rem; max-width:20rem; color:#26382b; }
         .hl-btn { display:inline-block; background:#15803d; color:#fff; font-weight:700; padding:.7rem 1.6rem; border-radius:2rem; text-decoration:none; transition:transform .25s, background .25s; }
         .hl-btn:hover { background:#0f5b2a; color:#fff; transform:translateX(4px); }
-        .hl-art { width:min(300px,42%); aspect-ratio:1; padding:1.5rem; background:#ffffffcc; border-radius:50%; flex-shrink:0; }
         .hl-dots { position:absolute; bottom:12px; left:0; right:0; display:flex; justify-content:center; gap:6px; }
         .hl-dots button { width:9px; height:9px; padding:0; border:0; border-radius:9px; background:#15803d55; transition:width .3s; }
         .hl-dots button.on { width:26px; background:#15803d; }
         .hl-arrow { position:absolute; top:50%; translate:0 -50%; width:34px; height:34px; border:0; border-radius:50%; background:#fff; color:#14301c; font-size:1.3rem; line-height:1; box-shadow:0 2px 8px #0003; }
-        @media (max-width:575px) { .hl-art { display:none; } }
       `}</style>
       {slides.map((s, n) => (
-        <div key={s.a} className={`hl-item ${n === i ? "on" : ""}`} style={{ background: `linear-gradient(90deg, #ffffffe6 30%, #ffffff00 75%), url(/slide${n + 1}.jpg) center/cover no-repeat, linear-gradient(135deg,#d7eedd,#eaf5ec)` }}>
+        <div key={s.a} className={`hl-item ${n === i ? "on" : ""}`}
+          style={{ background: `linear-gradient(90deg, #ffffffe6 30%, #ffffff00 75%), url(${s.image.src}) center/cover no-repeat, linear-gradient(135deg,#d7eedd,#eaf5ec)` }}>
           <div>
             <h2>{s.a}<span>{s.b}</span></h2>
             <p>{s.text}</p>
