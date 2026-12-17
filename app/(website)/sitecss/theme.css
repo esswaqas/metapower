@@ -1,4 +1,4 @@
- /* "body" in front makes these win over the <style> blocks inside Header and Footer */
+/* "body" in front makes these win over the <style> blocks inside Header and Footer */
 :root { --navy:#10213f; --amber:#ffb400; --bg:#f6f7f9; --line:#e6e8ee; }
 body { background:var(--bg); color:var(--navy); }
 .row-cols-lg-8 > * { min-width:0; }
@@ -87,3 +87,41 @@ body .mp-link:hover { background:#f1f4f9; color:var(--navy); }
 body .mp-catbtn { border-radius:6px; margin-right:.75rem; padding:.55rem 1.1rem; }
 body .mp-search .form-control { border-radius:6px 0 0 6px; }
 body .mp-search .btn { border-radius:0 6px 6px 0; }
+
+/* ===== Green theme (matches the mockup) ===== */
+:root { --navy:#14532d; --amber:#15803d; --gl:#eaf5ec; }
+body { background:#fff; }
+body .mp-top, body .mp-footer { background:#0f5b2a; }
+body .mp-logo, body .mp-logo b { color:#0f5b2a; }
+body .mp-search .btn, body .btn-primary { background:#15803d; border-color:#15803d; }
+body .btn-outline-primary { color:#15803d; border-color:#15803d; }
+body .mp-catbtn { background:#15803d; color:#fff; border-radius:8px; }
+body .mp-link.active { border-bottom-color:#15803d; }
+body .mp-footer h3::after { background:#4ade80; }
+body .mp-footer a:hover { color:#4ade80; }
+body .mp-perks { background:var(--gl); }
+
+.hm-hero { display:grid; gap:16px; margin-bottom:1.25rem; grid-template-columns:1fr; }
+@media (min-width:768px) { .hm-hero { grid-template-columns:1fr 260px; } .hm-side { display:none; } }
+@media (min-width:1200px) { .hm-hero { grid-template-columns:225px 1fr 270px; } .hm-side { display:flex; } }
+.hm-side { flex-direction:column; border:1px solid #e3e8e4; border-radius:12px; padding:.4rem; }
+.hm-side a { display:flex; align-items:center; gap:.6rem; padding:.5rem .6rem; border-radius:8px; color:#14301c; font-size:.85rem; font-weight:500; text-decoration:none; }
+.hm-side a:hover { background:var(--gl); color:#15803d; }
+.hm-side span { width:26px; height:26px; flex-shrink:0; } .hm-side i { margin-left:auto; font-style:normal; color:#777; }
+.hm-offers { display:flex; flex-direction:column; gap:16px; } @media (max-width:767px) { .hm-offers { flex-direction:row; } .hm-offer { flex:1; } }
+.hm-offer { flex:1; display:flex; align-items:center; justify-content:space-between; gap:.5rem; padding:1rem; border-radius:12px; color:#fff; overflow:hidden; transition:transform .3s; }
+.hm-offer:hover { transform:translateY(-4px); }
+.hm-offer.g { background:linear-gradient(135deg,#15803d,#2fa65a); } .hm-offer.b { background:linear-gradient(135deg,#1d4ed8,#3b82f6); }
+.hm-offer h3 { font-size:1.05rem; font-weight:800; } .hm-offer small { display:block; font-weight:400; opacity:.85; }
+.hm-offer a { display:inline-block; margin-top:.6rem; background:#fff; color:#14301c; font-size:.75rem; font-weight:700; padding:.3rem .8rem; border-radius:2rem; text-decoration:none; }
+.hm-offer > span { width:42%; flex-shrink:0; }
+.hm-perks { display:grid; grid-template-columns:repeat(auto-fit,minmax(200px,1fr)); gap:1rem; background:var(--gl); border-radius:12px; padding:1rem 1.25rem; margin-bottom:2rem; }
+.hm-perks > div { display:flex; align-items:center; gap:.75rem; } .hm-perks b { width:34px; height:34px; border-radius:50%; background:#15803d; color:#fff; display:grid; place-items:center; }
+.hm-perks strong, .hm-perks small { display:block; } .hm-perks small { color:#5b6b60; }
+.hm-deal { position:relative; display:flex; gap:.75rem; height:100%; background:#fff; border:1px solid #e3e8e4; border-radius:12px; padding:.75rem; transition:transform .3s, box-shadow .3s, border-color .3s; }
+.hm-deal:hover { transform:translateY(-6px); border-color:#15803d; box-shadow:0 14px 30px #14532d29; }
+.hm-tag { position:absolute; top:8px; left:8px; z-index:2; background:#15803d; color:#fff; font-size:.68rem; font-weight:700; padding:.15rem .5rem; border-radius:4px; }
+.hm-dimg { flex:0 0 40%; padding:.5rem; } .hm-dimg img, .hm-dimg svg { width:100%; height:100%; object-fit:contain; transition:transform .4s; } .hm-deal:hover .hm-dimg > * { transform:scale(1.1); }
+.hm-dbody { flex:1; display:flex; flex-direction:column; justify-content:center; } .hm-dbody h3 { font-size:.85rem; font-weight:600; } .hm-dbody strong { color:#15803d; font-size:1.05rem; } .hm-dbody del { color:#777; font-size:.8rem; }
+.hm-tile { display:block; text-align:center; font-size:.78rem; font-weight:600; color:#14301c; text-decoration:none; background:#f1f3f5; border-radius:10px; padding:.8rem .4rem; transition:transform .25s, background .25s; }
+.hm-tile:hover { transform:translateY(-4px); background:var(--gl); } .hm-tile span { display:block; height:56px; margin-bottom:.4rem; }

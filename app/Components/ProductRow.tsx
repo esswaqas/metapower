@@ -6,6 +6,10 @@ import Art, { ArtType } from "./Art";
  
 import WhatsAppButton from './whatsappbutton';
 
+ 
+ 
+
+ 
 
 export type Product = { name: string; brand: string; badge?: string; price: number; old?: number; art: ArtType; image?: string };
 const fmt = (n: number) => "Rs. " + n.toLocaleString("en-PK");
@@ -29,14 +33,14 @@ export default function ProductRow({ title, text, href, products }: { title: str
         .pr-head { display:flex; justify-content:space-between; align-items:flex-end; margin-bottom:1.25rem; }
         .pr-head h2 { font-size:2rem; font-weight:800; margin:0; }
         .pr-head p { margin:.2rem 0 0; color:#555; }
-        .pr-head a { font-weight:600; color:#10213f; }
+        .pr-head a { font-weight:600; color:#14532d; }
         .pr-row { display:flex; gap:16px; overflow-x:auto; scroll-snap-type:x mandatory; padding:4px 2px 18px; scrollbar-width:none; }
         .pr-row::-webkit-scrollbar { display:none; }
         .pr-card { flex:0 0 calc((100% - 16px) / 2); scroll-snap-align:start; position:relative; display:flex; flex-direction:column; background:#fff;
           border:1px solid #e6e8ee; border-radius:10px; padding:14px; transition:transform .3s, box-shadow .3s, border-color .3s; }
         @media (min-width:768px) { .pr-card { flex-basis:calc((100% - 48px) / 4); } }
         @media (min-width:1200px) { .pr-card { flex-basis:calc((100% - 64px) / 5); } }
-        .pr-card:hover { transform:translateY(-6px); border-color:#ffb400; box-shadow:0 16px 32px rgba(16,33,63,.16); }
+        .pr-card:hover { transform:translateY(-6px); border-color:#15803d; box-shadow:0 16px 32px rgba(16,33,63,.16); }
         .pr-badge { position:absolute; top:10px; left:10px; z-index:2; font-size:.68rem; font-weight:600; padding:.2rem .5rem; border-radius:4px; background:#e7f6ec; color:#157f3d; }
         .pr-badge.sale { background:#ef4444; color:#fff; }
         .pr-img { aspect-ratio:1; padding:12%; margin-bottom:.5rem; }
@@ -50,7 +54,7 @@ export default function ProductRow({ title, text, href, products }: { title: str
         .pr-card .mp-wa { background:#fff; color:#111; border:1.5px solid #cfd4dc; font-size:.75rem; letter-spacing:.05em; text-transform:uppercase; width:100%; margin-top:auto; padding:.7rem; }
         .pr-card .mp-wa:hover { background:#157f3d; border-color:#157f3d; color:#fff; }
         .pr-track { height:2px; background:#dfe3ea; position:relative; }
-        .pr-thumb { position:absolute; top:-1px; height:4px; background:#10213f; border-radius:4px; }
+        .pr-thumb { position:absolute; top:-1px; height:4px; background:#14532d; border-radius:4px; }
       `}</style>
 
       <div className="pr-head">
