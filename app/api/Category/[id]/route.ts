@@ -35,7 +35,7 @@ export async function PUT(
       id,
       {
 Name:  body.name,
-   
+     Image:  body.image,
   IsActive:body.isActive
       },
       { new: true }

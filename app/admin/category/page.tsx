@@ -197,8 +197,8 @@ debugger
               <thead>
                 <tr>
                   <th>#</th>
+                <th>Image</th>
                      <th>Name</th>
-               
                   <th>Status</th>
                   <th>Actions</th>
                 </tr>
@@ -217,7 +217,16 @@ debugger
                     <tr key={product._id}>
                       <td>{index + 1}</td>
 
-  
+   <td>
+  {product.Image && (
+    <img
+      src={product.Image}
+      alt={product.Name}
+      className="thumb"
+
+    />
+  )}
+</td>
 
                       <td className="product-name">{product.Name?? "-"}</td>
                       

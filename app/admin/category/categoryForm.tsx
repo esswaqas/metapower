@@ -1,7 +1,7 @@
  "use client";
 
 import { useState } from "react";
-import "./../product/products.css";  
+import "../product/products.css";  
 export type Product = {
   _id?: string;
   Name: string;
@@ -20,7 +20,7 @@ export default function CategoryForm({ product, onSaved, onCancel }: Props)
   const [form, setForm] = useState<Product>(
     product ?? {
       Name: "",
-      
+      Image: "",
       IsActive: true,
     }
   );
@@ -77,7 +77,7 @@ console.log("URL:", url);
           headers: { "Content-Type": "application/json" },
           body: JSON.stringify({
             name: form.Name,
-            image: form.Image,
+             image: form.Image,
             isActive: form.IsActive,
           }),
         }
@@ -108,7 +108,25 @@ console.log("URL:", url);
           onChange={(e) => update("Name", e.target.value)}
         />
       </div>
- 
+      
+ <div className="form-group">
+        <label>Image</label>
+        <input type="file" accept="image/*" onChange={handleImage} />
+        {uploading && <small>Uploading...</small>}
+
+        {form.Image && (
+          <div className="image-preview ">
+            <img src={form.Image} alt="Preview" />
+            <button
+              type="button"
+              className="btn btn-delete"
+              onClick={() => update("Image", "")}
+            >
+              Remove
+            </button>
+          </div>
+        )}
+      </div>
  
  
   <div className="form-group"> 

@@ -7,11 +7,13 @@ import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import { useEffect, useState, FormEvent } from "react";
 
+import logo from '../images/logo/companyLogo.png'
+import Image from "next/image";
 type SubLink = { label: string; href: string };
 type CategoryItem = { label: string; icon: string; href: string; children?: SubLink[] };
 type NavLink = { label: string; href: string };
 
-const SITE = { name: "META", accent: "POWER", phone: "0300-0000000", whatsapp: "923000000000" };
+const SITE = { name: "META", accent: "POWER", phone: "0303-9588104", whatsapp: "923039588104" };
 
 const announcement =
   "🚚 Fast delivery across Pakistan   •   ☀️ Premium solar inverters, lithium batteries & electrical equipment   •   🕘 Mon–Sat 9:00 AM – 5:00 PM";
@@ -169,7 +171,11 @@ export default function Header() {
                 ☰
               </button>
 
-              <Link href="/" className="mp-logo">☀️ {SITE.name} <b>{SITE.accent}</b></Link>
+              <Link href="/" className="mp-logo">
+
+<Image src={logo} alt="Logo" width={250} />
+              {/* ☀️ {SITE.name} <b>{SITE.accent}</b> */}
+              </Link>
 
               <div className="flex-grow-1 d-none d-lg-block">{renderSearch(true)}</div>
 
@@ -178,11 +184,11 @@ export default function Header() {
                   <small className="text-muted d-block">Call us</small>
                   <span className="fw-bold">{SITE.phone}</span>
                 </a>
-                <Link href="/login" className="btn btn-outline-primary d-none d-md-inline-block">Sign In</Link>
+                {/* <Link href="/login" className="btn btn-outline-primary d-none d-md-inline-block">Sign In</Link>
                 <Link href="/cart" className="btn btn-warning position-relative fw-semibold" aria-label={`Cart, ${cartCount} items`}>
                   🛒 <span className="d-none d-sm-inline">Cart</span>
                   <span className="badge rounded-pill bg-danger mp-cartbadge">{cartCount}</span>
-                </Link>
+                </Link> */}
               </div>
             </div>
 
@@ -235,10 +241,10 @@ export default function Header() {
           <button type="button" className="btn-close" aria-label="Close menu" onClick={() => setDrawer(false)} />
         </div>
 
-        <div className="p-3 d-flex gap-2">
+        {/* <div className="p-3 d-flex gap-2">
           <Link href="/login" className="btn btn-primary btn-sm flex-fill">Sign In</Link>
           <Link href="/register" className="btn btn-outline-primary btn-sm flex-fill">Create Account</Link>
-        </div>
+        </div> */}
 
         <div className="px-3 pb-1 small fw-bold text-muted">Shop by category</div>
         <ul className="list-unstyled m-0">

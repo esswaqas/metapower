@@ -61,7 +61,7 @@ export async function POST(request: Request)
     }
     const brand = await tblCategory.create({
       Name: body.name.trim(),
-      
+      Image: body.image ?? "",
       IsActive: body.isActive ?? true,
     });
     return NextResponse.json(
@@ -93,7 +93,7 @@ export async function PUT(request: Request) {
       id,
       {
         Name: body.name,
-       
+       Image: body.image ?? "",
         IsActive: body.isActive,
       },
       { new: true, runValidators: true }

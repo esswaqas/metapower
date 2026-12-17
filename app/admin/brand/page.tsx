@@ -3,7 +3,7 @@
 import { useEffect, useState } from "react";
 import BrandForm, { type Product } from "./brandForm";
 
-import "./../product/products.css";  
+import "../product/products.css";  
 
 export default function ProductsPage() {
   const [products, setProducts] = useState<Product[]>([]);

@@ -1,6 +1,7 @@
  
 import Link from "next/link";
-
+import logo from '../images/logo/companyLogo.png'
+import Image from "next/image";
 type FooterLink = { label: string; href: string };
 type Perk = { icon: string; title: string; text: string };
 
@@ -92,7 +93,10 @@ export default function Footer() {
           <div className="container">
             <div className="row g-4">
               <div className="col-12 col-lg-4">
-                <div className="mp-flogo mb-2">☀️ {SITE.name} <b>{SITE.accent}</b></div>
+                <div className="mp-flogo mb-2">
+                  <Image src={logo} alt="Logo" width={300} />
+                   {/* {SITE.name} <b>{SITE.accent}</b> */}
+                   </div>
                 <p className="small pe-lg-4">{SITE.tagline}</p>
                 <h3 className="mt-4">Social Links</h3>
                 <div className="d-flex gap-2">

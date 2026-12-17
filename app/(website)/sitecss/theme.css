@@ -1,0 +1,45 @@
+/* "body" in front makes these win over the <style> blocks inside Header and Footer */
+:root { --navy:#10213f; --amber:#ffb400; --bg:#f6f7f9; --line:#e6e8ee; }
+body { background:var(--bg); color:var(--navy); }
+.row-cols-lg-8 > * { min-width:0; }
+@media (min-width:992px) { .row-cols-lg-8 > * { flex:0 0 auto; width:12.5%; } }
+
+/* Header and footer */
+body .mp-top, body .mp-nav, body .mp-footer { background:var(--navy); }
+body .mp-catbtn { background:var(--amber); color:var(--navy); }
+body .mp-logo { color:var(--navy); }
+body .mp-drawer .mp-logo { font-size:1.15rem; }
+body .mp-search .form-control { background:var(--bg); border-color:var(--line); border-radius:2rem 0 0 2rem; padding:.65rem 1.2rem; }
+body .mp-search .btn { background:var(--navy); border-color:var(--navy); border-radius:0 2rem 2rem 0; }
+body .mp-perks { background:#fff; border-top:1px solid var(--line); }
+
+/* Hero: put a wide installation photo at public/hero.jpg */
+.mp-hero { min-height:430px; display:flex; align-items:center; padding:clamp(1.5rem,5vw,4rem); border-radius:1.25rem; color:#fff;
+  background:linear-gradient(90deg,rgba(16,33,63,.95) 35%,rgba(16,33,63,.35)), url("/hero.jpg") center/cover, var(--navy); }
+.mp-hero > div { max-width:34rem; }
+.mp-hero h1 { font-size:clamp(2rem,4.5vw,3.4rem); font-weight:800; line-height:1.1; letter-spacing:-.02em; }
+.mp-hero p { font-size:1.1rem; margin:1rem 0 1.5rem; opacity:.85; }
+
+.mp-head { display:flex; justify-content:space-between; align-items:center; margin-bottom:1.25rem; }
+.mp-head h2 { font-size:1.5rem; font-weight:800; margin:0; }
+.mp-head a { color:var(--navy); font-weight:600; }
+
+.mp-cat { display:block; text-align:center; font-size:.85rem; font-weight:600; color:var(--navy); text-decoration:none; }
+.mp-cat span { display:block; aspect-ratio:1; padding:18%; margin-bottom:.6rem; background:#fff; border:1px solid var(--line); border-radius:50%; }
+.mp-cat:hover span { border-color:var(--amber); }
+
+.mp-card { height:100%; display:flex; flex-direction:column; background:#fff; border:1px solid var(--line); border-radius:.9rem; padding:.75rem; }
+.mp-card:hover { border-color:var(--navy); }
+.mp-photo { position:relative; aspect-ratio:1; padding:8%; margin-bottom:.75rem; }
+.mp-photo img { width:100%; height:100%; object-fit:contain; }
+.mp-off { position:absolute; top:0; left:0; background:var(--amber); font-size:.72rem; font-weight:700; padding:.2rem .55rem; border-radius:.4rem; }
+.mp-card h3 { font-size:.95rem; font-weight:600; line-height:1.4; }
+.mp-card strong { font-size:1.1rem; display:block; }
+.mp-card del { color:#6b7280; font-size:.85rem; }
+
+.mp-wa { display:inline-flex; align-items:center; justify-content:center; gap:.5rem; background:#157f3d; color:#fff;
+  font-weight:600; text-decoration:none; padding:.55rem 1.1rem; border-radius:.5rem; }
+.mp-wa:hover { background:#116632; color:#fff; }
+.mp-float { position:fixed; right:1rem; bottom:1rem; z-index:1020; border-radius:2rem; box-shadow:0 6px 20px rgba(0,0,0,.25); }
+
+.mp-brands { display:flex; flex-wrap:wrap; justify-content:space-between; gap:1.25rem; padding:1.5rem 0 3rem; border-top:1px solid var(--line); font-weight:800; color:#667085; }
